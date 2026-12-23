@@ -27,7 +27,7 @@ public class GuessingGameKonda {
         while (userAnswer != randomComputerNumber) {
             // TODO: create 3 local variables for the arguments so we know what they mean
             // showInputDialog - the first argument is always null (no parent)
-            
+
             String message = "Enter a guess between 1 and 100"; // what type?
             String title = "Guessing Game"; // what type?
             int messageType = JOptionPane.INFORMATION_MESSAGE;

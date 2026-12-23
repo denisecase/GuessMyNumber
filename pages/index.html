@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guess My Number</title>
+  <link rel="stylesheet" href="style.css">
+  <script id="java-data" type="application/json">[]</script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header><strong>✳ &nbsp; GUESS MY NUMBER</strong><button id="reset">↻ New game</button></header>
+  <main>
+    <section>
+      <h1>Guess my<br><em>number!</em></h1>
+      <p>I'm thinking of a number from 1 to 100. Pick a tile or type your guess.</p>
+      <div id="versions" hidden>
+        <label for="version">Java implementation</label>
+        <select id="version"></select>
+        <small>Switch versions to compare the same guess.</small>
+      </div>
+      <form novalidate>
+        <input type="number" min="1" max="100" required inputmode="numeric"
+               aria-label="Your guess from 1 to 100" placeholder="1–100">
+        <button id="submit">Guess ↗</button>
+      </form>
+      <p id="feedback" role="status"></p>
+    </section>
+    <section class="board" aria-label="Number board">
+      <div class="stats"><span id="range"></span><span id="count"></span></div>
+      <div id="tiles"></div>
+    </section>
+  </main>
+  <details hidden>
+    <summary>View Java source</summary>
+    <pre tabindex="0"><code></code></pre>
+  </details>
+  <footer><a href="https://github.com/denisecase/GuessMyNumber">Explore the Java challenge ↗</a></footer>
+</body>
+</html>

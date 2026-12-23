@@ -1,0 +1,72 @@
+# ============================================================
+# .github/workflows/deploy-java-pages.yml (JAVA-REPOS)
+# ============================================================
+# Updated: 2026-12-23
+
+name: Publish game
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # ============================================================
+      # === ASSEMBLE ===
+      # ============================================================
+
+      - name: A1) Checkout repository code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: A2) Read Java version from Maven
+        id: java
+        shell: pwsh
+        run: |
+          $pom = [xml](Get-Content pom.xml -Raw)
+          "version=$($pom.project.properties.'maven.compiler.target')" >> $env:GITHUB_OUTPUT
+
+      - name: A3) Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ steps.java.outputs.version }}
+
+      # ============================================================
+      # === BUILD AND EXPORT ===
+      # ============================================================
+
+      - name: B1) Build Java, verify feedback and export the site
+        run: |
+          mvn -B verify
+          node --check pages/game.js
+          node pages/export.mjs
+
+      - name: B2) Upload generated site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: target/pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

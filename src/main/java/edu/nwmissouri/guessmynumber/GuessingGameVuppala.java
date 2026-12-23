@@ -26,9 +26,9 @@ public class GuessingGameVuppala {
         while (userAnswer != secretNumber) {
             // TODO: create 3 local variables for the arguments so we know what they mean
             // showInputDialog - the first argument is always null (no parent)
-            
+
             String message = "Enter a guess between 1 and 100";
-            String title = "Guessing Game"; 
+            String title = "Guessing Game";
             int messageType = JOptionPane.INFORMATION_MESSAGE;
 
             String response = JOptionPane.showInputDialog(null, message, title, messageType);
@@ -44,7 +44,7 @@ public class GuessingGameVuppala {
         // TODO: Instead of "Try Number" which sounds like we should try that as a guess...
         // Say "You've used " + count + guesses.
         // If count is one, use "guess", else use "guesses" HINT: Ternary operator
-        
+
         String s = (count == 1) ? " guess" : " guessess";
         if (userAnswer <= 0 || userAnswer > 100) {
             return "Your guess is invalid";

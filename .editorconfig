@@ -238,7 +238,3 @@ indent_style = space
 # WHY: Text and tabular data should remain simple line-oriented text.
 indent_size = 2
 indent_style = space
-
-# Preserve whitespace in the original student contributions.
-[GuessingGame{Konda,Vuppala}.java]
-trim_trailing_whitespace = false
