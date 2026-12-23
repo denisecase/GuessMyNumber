@@ -23,14 +23,14 @@ public class GuessingGameCase {
         int count = 1;
 
         while (userAnswer != secretNumber) {
-            // TODO: create 3 local variables for the arguments so we know what they mean
+            // DONE: create 3 local variables for the arguments so we know what they mean
             // showInputDialog - the first argument is always null (no parent)
-            
-            String message = "Enter a guess between 1 and 100";  // what type?
+
+            String message = "Enter a guess between 1 and 100"; // what type?
             String title = "Guessing Game"; // what type?
             int messageType = JOptionPane.INFORMATION_MESSAGE;
-                     
-            String response = JOptionPane.showInputDialog(null,message, title, messageType);
+
+            String response = JOptionPane.showInputDialog(null, message, title, messageType);
             userAnswer = Integer.parseInt(response);
 
             JOptionPane.showMessageDialog(null, "" + calculateMessage(userAnswer, secretNumber, count));
@@ -39,11 +39,12 @@ public class GuessingGameCase {
     }
 
     public static String calculateMessage(int userAnswer, int computerNumber, int count) {
-        // TODO: Instead of "Try Number" which sounds like we should try that as a guess...
+        // DONE: Instead of "Try Number" which sounds like we should try that as a
+        // guess...
         // Say "You've used " + count + guesses.
         // If count is one, use "guess", else use "guesses" HINT: Ternary operator
-        
-        String s = (count == 1) ? " guess." :  " guesses.";
+
+        String s = (count == 1) ? " guess." : " guesses.";
         if (userAnswer <= 0 || userAnswer > 100) {
             return "Your guess is invalid";
         } else if (userAnswer == computerNumber) {
